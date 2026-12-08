@@ -1,0 +1,114 @@
+================================================================================
+СБОРЩИК ТЕКСТОВЫХ ФАЙЛОВ — справка (v4.2)
+
+НАЗНАЧЕНИЕ
+Программа объединяет множество отдельных текстовых файлов (.txt)
+из одной папки или из избирательно выбранных в один длинный
+итоговый файл. Подходит для конспектов, лекций, вопросов/ответов,
+тестов и других материалов, разбитых по файлам (001.txt … 150.txt).
+
+ИСТОЧНИК
+• «Вся папка» — берутся все .txt (с учётом маски).
+• «Выбранные файлы» — любые .txt из любых папок.
+
+МАСКА
+Работает только в режиме «Вся папка». Несколько масок через «;».
+Пример: неврология*.txt; 0*.txt
+
+ЭКСПОРТ
+.docx — через python-docx.
+.pdf — через reportlab (поддержка кириллицы).
+Если пакеты не установлены, кнопки показывают подсказку.
+
+ЯЗЫК
+Переключатель RU / UZ / EN в верхней панели.
+Выбор сохраняется между запусками.
+
+УСТАНОВКА ЗАВИСИМОСТЕЙ (ПОШАГОВО)
+1. Откройте командную строку / терминал:
+   • Windows: нажмите Win+R → введите cmd → Enter.
+   • macOS: Finder → Программы → Утилиты → Терминал.
+   • Linux: Ctrl+Alt+T (Ubuntu/Debian) или откройте Konsole.
+
+2. Проверьте, установлен ли Python:
+     python --version      (Windows)
+     python3 --version     (macOS / Linux)
+   Если версия не отображается — установите Python с https://python.org
+   ВАЖНО (Windows): при установке поставьте галочку «Add Python to PATH».
+
+3. Проверьте pip:
+     python -m pip --version
+   Если pip не найден:
+     python -m ensurepip --upgrade
+   (Linux также: sudo apt install python3-pip)
+
+4. Установите необязательные пакеты (по одному):
+     python -m pip install tkinterdnd2
+     python -m pip install python-docx
+     python -m pip install reportlab
+
+   Все три сразу:
+     python -m pip install tkinterdnd2 python-docx reportlab
+
+5. Проверка:
+     python -c "import docx, reportlab; print('OK')"
+
+Если pip не распознаётся как команда — используйте форму
+«python -m pip install ...» вместо «pip install ...».
+
+СБОРКА .EXE (WINDOWS, С БИБЛИОТЕКАМИ)
+1. Установите PyInstaller:
+     python -m pip install pyinstaller
+
+2. Установите пакеты (см. раздел «Установка зависимостей»).
+
+3. Скачайте hook-файл для tkinterdnd2:
+   В папке с проектом создайте файл hook-tkinterdnd2.py
+   с содержимым:
+     from PyInstaller.utils.hooks import collect_data_files
+     datas = collect_data_files('tkinterdnd2')
+
+4. Соберите .exe одной командой (в папке с file_assembler.py):
+     pyinstaller -F -w --additional-hooks-dir=. file_assembler.py
+
+   Готовый файл: dist\file_assembler.exe
+   • -F — один файл;
+   • -w — без консольного окна;
+   • --additional-hooks-dir=. — подхватывает hook для DnD.
+
+5. Если tkinterdnd2 не нужен — можно без hook:
+     pyinstaller -F -w file_assembler.py
+
+ЗАПУСК В LINUX / MACOS
+LINUX:
+1. Установите python3 и tkinter (если ещё нет):
+     sudo apt update
+     sudo apt install python3 python3-pip python3-tk
+
+2. Установите пакеты (см. «Установка зависимостей»).
+
+3. Запустите:
+     python3 file_assembler.py
+
+4. Для звука может потребоваться canberra-gtk-play:
+     sudo apt install libcanberra-gtk3-module
+
+MACOS:
+1. Установите Python 3 (если нет) через Homebrew:
+     brew install python python-tk
+
+2. Установите пакеты:
+     python3 -m pip install tkinterdnd2 python-docx reportlab
+
+3. Запустите:
+     python3 file_assembler.py
+
+4. Если tkinter не установлен: brew install python-tk
+
+────────────────────────────────────────────
+АВТОР: Болтаев Бобирхон Сайфуллаевич
+E-mail: 
+
+E-mail: dr.bbs03@gmail.com
+© All rights reserved.
+================================================================================

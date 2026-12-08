@@ -1,0 +1,19 @@
+{
+  "lang": "ru",
+  "folder": "",
+  "output_folder": "",
+  "output_filename": "сборка.txt",
+  "separator_mode": "blank",
+  "custom_separator": "",
+  "encoding_mode": "utf-8",
+  "sound_enabled": true,
+  "source_mode": "folder",
+  "mask_pattern": "",
+  "export_new_page": true,
+  "export_headers": true,
+  "export_bold_question": true,
+  "question_font_size": "14",
+  "body_font_size": "14",
+  "font_family": "Times New Roman",
+  "selected_files": []
+}

@@ -1,0 +1,24 @@
+================================================================================
+MATNLI FAYLLAR YIG'UVCHISI — yordam (v4.8)
+
+VAZIFA
+Dastur bir papkadagi yoki tanlangan ko'plab .txt fayllarni
+bitta uzun yakuniy faylga birlashtiradi.
+
+EKSPORT
+.docx — python-docx orqali.
+.pdf — reportlab orqali (kirill alifbosi qo'llab-quvvatlanadi).
+«Shrift» — 12 ta mashhur shriftdan tanlash (standart: Times New Roman).
+«Savol shrifti o'lchami» — 8–26 pt (standart 14).
+«Matn shrifti o'lchami» — 8–26 pt (standart 14).
+
+KERAKLI PAKETLARNI O'RNATISH
+     python -m pip install tkinterdnd2 python-docx reportlab
+
+────────────────────────────────────────────
+MUALLIF: Boltayev Bobirxon Sayfullayevich
+E-mail: 
+
+E-mail: dr.bbs03@gmail.com
+© All rights reserved.
+================================================================================

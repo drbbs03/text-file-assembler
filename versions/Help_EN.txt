@@ -1,0 +1,23 @@
+================================================================================
+TEXT FILE ASSEMBLER — Help (v4.8)
+
+PURPOSE
+Merges many .txt files into one long output file.
+
+EXPORT
+.docx — via python-docx.
+.pdf — via reportlab (Cyrillic supported).
+«Font» — choose from 12 popular fonts (default: Times New Roman).
+«Question font size» — 8–26 pt (default 14).
+«Body font size» — 8–26 pt (default 14).
+
+INSTALL DEPENDENCIES
+     python -m pip install tkinterdnd2 python-docx reportlab
+
+────────────────────────────────────────────
+AUTHOR: Boltayev Bobirkhon Sayfullayevich
+E-mail: 
+
+E-mail: dr.bbs03@gmail.com
+© All rights reserved.
+================================================================================

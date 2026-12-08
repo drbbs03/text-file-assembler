@@ -1,0 +1,111 @@
+================================================================================
+TEXT FILE ASSEMBLER — Help (v4.2)
+
+PURPOSE
+Merges many .txt files from a folder or a selection
+into one long output file. Useful for notes, lectures,
+Q&A, tests broken into separate files.
+
+SOURCES
+• «Whole folder» — all .txt files (optionally by mask).
+• «Selected files» — any .txt from any folders.
+
+MASK
+Available only in «Whole folder» mode. Separate multiple
+masks by «;». Example: neuro*.txt; 0*.txt
+
+EXPORT
+.docx — via python-docx.
+.pdf — via reportlab (Cyrillic supported).
+If packages aren't installed, buttons show a hint.
+
+LANGUAGE
+Use RU / UZ / EN in the top bar.
+Selection is saved for the next launch.
+
+INSTALLING DEPENDENCIES (STEP BY STEP)
+1. Open Command Prompt / Terminal:
+   • Windows: Win+R → cmd → Enter.
+   • macOS: Finder → Applications → Utilities → Terminal.
+   • Linux: Ctrl+Alt+T.
+
+2. Check Python:
+     python --version      (Windows)
+     python3 --version     (macOS / Linux)
+   If not shown — install from https://python.org
+   IMPORTANT (Windows): tick «Add Python to PATH».
+
+3. Check pip:
+     python -m pip --version
+   If missing:
+     python -m ensurepip --upgrade
+   (Linux: sudo apt install python3-pip)
+
+4. Install optional packages:
+     python -m pip install tkinterdnd2
+     python -m pip install python-docx
+     python -m pip install reportlab
+
+   All at once:
+     python -m pip install tkinterdnd2 python-docx reportlab
+
+5. Verify:
+     python -c "import docx, reportlab; print('OK')"
+
+If pip is not recognized — always use
+«python -m pip install ...» instead of «pip install ...».
+
+BUILDING .EXE (WINDOWS, WITH DEPENDENCIES)
+1. Install PyInstaller:
+     python -m pip install pyinstaller
+
+2. Install the packages (see above).
+
+3. In the project folder, create hook-tkinterdnd2.py:
+     from PyInstaller.utils.hooks import collect_data_files
+     datas = collect_data_files('tkinterdnd2')
+
+4. Build with a single command:
+     pyinstaller -F -w --additional-hooks-dir=. file_assembler.py
+
+   Result: dist\file_assembler.exe
+   • -F — one file;
+   • -w — no console window;
+   • --additional-hooks-dir=. — picks up DnD hook.
+
+5. If you don't need tkinterdnd2:
+     pyinstaller -F -w file_assembler.py
+
+RUNNING ON LINUX / MACOS
+LINUX:
+1. Install python3 and tkinter:
+     sudo apt update
+     sudo apt install python3 python3-pip python3-tk
+
+2. Install packages (see above).
+
+3. Run:
+     python3 file_assembler.py
+
+4. For sound:
+     sudo apt install libcanberra-gtk3-module
+
+MACOS:
+1. Install Python 3 via Homebrew:
+     brew install python python-tk
+
+2. Install packages:
+     python3 -m pip install tkinterdnd2 python-docx reportlab
+
+3. Run:
+     python3 file_assembler.py
+
+4. If tkinter is missing: brew install python-tk
+
+────────────────────────────────────────────
+AUTHOR: Boltayev Bobirkhon Sayfullayevich
+E-mail: 
+
+E-mail: dr.bbs03@gmail.com
+© All rights reserved.
+================================================================================

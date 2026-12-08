@@ -1,0 +1,106 @@
+================================================================================
+MATNLI FAYLLAR YIG'UVCHISI — yordam (v4.2)
+
+VAZIFA
+Dastur bir papkadagi yoki tanlangan ko'plab .txt fayllarni
+bitta uzun yakuniy faylga birlashtiradi. Konspektlar, ma'ruzalar,
+savol-javoblar va testlarni yig'ish uchun qulay.
+
+MANBALAR
+• «Butun papka» — papkadagi barcha .txt fayllar (niqob bo'yicha).
+• «Tanlangan fayllar» — istalgan papkadan istalgan .txt fayllar.
+
+NIQOB (MASK)
+Faqat «Butun papka» rejimida. Bir nechta niqobni «;» orqali
+ajratish mumkin. Masalan: nevrologiya*.txt; 0*.txt
+
+EKSPORT
+.docx — python-docx orqali.
+.pdf — reportlab orqali (kirill alifbosi qo'llab-quvvatlanadi).
+Paketlar o'rnatilmagan bo'lsa, tugmalar maslahat ko'rsatadi.
+
+TIL
+Yuqori panelda RU / UZ / EN ni tanlash mumkin.
+Tanlov keyingi ishga tushirishda saqlanadi.
+
+KERAKLI PAKETLARNI O'RNATISH (QADAMMA-QADAM)
+1. Buyruq satrini / terminalni oching:
+   • Windows: Win+R → cmd → Enter.
+   • macOS: Finder → Programs → Utilities → Terminal.
+   • Linux: Ctrl+Alt+T.
+
+2. Python o'rnatilganini tekshiring:
+     python --version      (Windows)
+     python3 --version     (macOS / Linux)
+   Agar versiya ko'rinmasa — https://python.org dan o'rnating.
+   MUHIM (Windows): «Add Python to PATH» ni belgilang.
+
+3. pip ni tekshiring:
+     python -m pip --version
+   Agar pip topilmasa:
+     python -m ensurepip --upgrade
+   (Linux: sudo apt install python3-pip)
+
+4. Ixtiyoriy paketlarni o'rnating:
+     python -m pip install tkinterdnd2
+     python -m pip install python-docx
+     python -m pip install reportlab
+
+   Hammasini birdaniga:
+     python -m pip install tkinterdnd2 python-docx reportlab
+
+5. Tekshirish:
+     python -c "import docx, reportlab; print('OK')"
+
+Agar pip buyruq sifatida tanilmasa — har doim
+«python -m pip install ...» dan foydalaning.
+
+.EXE YIG'ISH (WINDOWS)
+1. PyInstaller o'rnating:
+     python -m pip install pyinstaller
+
+2. Yuqoridagi paketlarni o'rnating.
+
+3. loyiha papkasida hook-tkinterdnd2.py faylini yarating:
+     from PyInstaller.utils.hooks import collect_data_files
+     datas = collect_data_files('tkinterdnd2')
+
+4. Bitta buyruq bilan yig'ing:
+     pyinstaller -F -w --additional-hooks-dir=. file_assembler.py
+
+   Tayyor fayl: dist\file_assembler.exe
+   • -F — bitta fayl;
+   • -w — konsolsiz;
+   • --additional-hooks-dir=. — DnD uchun hook.
+
+LINUX / MACOS DA ISHGA TUSHIRISH
+LINUX:
+1. python3 va tkinter o'rnating:
+     sudo apt update
+     sudo apt install python3 python3-pip python3-tk
+
+2. Paketlarni o'rnating (yuqoriga qarang).
+
+3. Ishga tushiring:
+     python3 file_assembler.py
+
+4. Tovush uchun:
+     sudo apt install libcanberra-gtk3-module
+
+MACOS:
+1. Python 3 ni Homebrew orqali o'rnating:
+     brew install python python-tk
+
+2. Paketlarni o'rnating:
+     python3 -m pip install tkinterdnd2 python-docx reportlab
+
+3. Ishga tushiring:
+     python3 file_assembler.py
+
+────────────────────────────────────────────
+MUALLIF: Boltayev Bobirxon Sayfullayevich
+E-mail: 
+
+E-mail: dr.bbs03@gmail.com
+© All rights reserved.
+================================================================================
