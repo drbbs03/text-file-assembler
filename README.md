@@ -1,3 +1,4 @@
+<meta name="google-site-verification" content="eDnI6ZZ2NzB_52iDGOYpclrW4zuivdDvznAGbDd6pXw" />
 # Text File Assembler
 
 **A tool born from a real pain point.**
