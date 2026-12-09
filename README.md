@@ -37,3 +37,4 @@ I saved every version as a separate file. You can see the evolution in the `vers
 2. (Optional) Install dependencies:
    ```bash
    pip install tkinterdnd2 python-docx reportlab
+   
